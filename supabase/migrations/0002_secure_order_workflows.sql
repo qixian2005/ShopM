@@ -38,8 +38,9 @@ begin
 
   -- Lock each product while checking price and stock to prevent overselling.
   for v_item in
-    select (x->>'product_id')::uuid as product_id, (x->>'quantity')::integer as quantity
+    select (x->>'product_id')::uuid as product_id, sum((x->>'quantity')::integer)::integer as quantity
     from jsonb_array_elements(p_items) x
+    group by (x->>'product_id')::uuid
   loop
     if v_item.quantity is null or v_item.quantity < 1 or v_item.quantity > 100 then
       raise exception 'Invalid item quantity';
@@ -61,8 +62,9 @@ begin
   );
 
   for v_item in
-    select (x->>'product_id')::uuid as product_id, (x->>'quantity')::integer as quantity
+    select (x->>'product_id')::uuid as product_id, sum((x->>'quantity')::integer)::integer as quantity
     from jsonb_array_elements(p_items) x
+    group by (x->>'product_id')::uuid
   loop
     select * into v_product from public.products where id = v_item.product_id and shop_id = p_shop_id for update;
     insert into public.order_items (order_id, product_id, product_name_snapshot, unit_price_minor, quantity)
