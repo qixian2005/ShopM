@@ -7,8 +7,8 @@ export const shops: Shop[] = [
 ];
 
 export const products: Product[] = [
-  { id: "p1", shopId: "s1", name: "Ceramic Table Lamp", category: "Home & Living", price: 68500, oldPrice: 79000, rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-150ы?auto=format&fit=crop&w=900&q=85", badge: "BESTSELLER" },
-  { id: "p2", shopId: "s2", name: "Studio Wireless Headphones", category: "Electronics", price: 129000, rating: 4.8, reviews: 86, image: "https://images.unsplash.com/photo-150д?auto=format&fit=crop&w=900&q=85", badge: "POPULAR" },
+  { id: "p1", shopId: "s1", name: "Ceramic Table Lamp", category: "Home & Living", price: 68500, oldPrice: 79000, rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85", badge: "BESTSELLER" },
+  { id: "p2", shopId: "s2", name: "Studio Wireless Headphones", category: "Electronics", price: 129000, rating: 4.8, reviews: 86, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", badge: "POPULAR" },
   { id: "p3", shopId: "s3", name: "Everyday Canvas Tote", category: "Fashion", price: 28500, rating: 4.9, reviews: 204, image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85" },
   { id: "p4", shopId: "s1", name: "Minimalist Stoneware Set", category: "Home & Living", price: 46000, rating: 4.7, reviews: 59, image: "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85" },
 ];
