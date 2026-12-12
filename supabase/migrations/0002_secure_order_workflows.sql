@@ -50,12 +50,12 @@ begin
       for update;
     if not found then raise exception 'Product is unavailable'; end if;
     if v_product.stock_quantity < v_item.quantity then raise exception 'Insufficient stock for %', v_product.name; end if;
-    v_subtotal := v_subtotal + (v_product.price_minor * v_item.quantity);
+    v_subtotal := v_subtotal + (v_product.price_amount * v_item.quantity);
   end loop;
 
   insert into public.orders (
-    id, order_number, buyer_id, shop_id, status, subtotal_minor, shipping_minor,
-    total_minor, currency, shipping_name, shipping_phone, shipping_address
+    id, order_number, buyer_id, shop_id, status, subtotal_amount, shipping_amount,
+    total_amount, currency, shipping_name, shipping_phone, shipping_address
   ) values (
     v_order_id, v_order_number, v_buyer, p_shop_id, 'pending_payment', v_subtotal, 0,
     v_subtotal, 'MMK', trim(p_shipping_name), trim(p_shipping_phone), trim(p_shipping_address)
@@ -67,8 +67,8 @@ begin
     group by (x->>'product_id')::uuid
   loop
     select * into v_product from public.products where id = v_item.product_id and shop_id = p_shop_id for update;
-    insert into public.order_items (order_id, product_id, product_name_snapshot, unit_price_minor, quantity)
-    values (v_order_id, v_product.id, v_product.name, v_product.price_minor, v_item.quantity);
+    insert into public.order_items (order_id, product_id, product_name_snapshot, unit_price_amount, quantity)
+    values (v_order_id, v_product.id, v_product.name, v_product.price_amount, v_item.quantity);
     update public.products set stock_quantity = stock_quantity - v_item.quantity, updated_at = now()
       where id = v_product.id;
   end loop;
